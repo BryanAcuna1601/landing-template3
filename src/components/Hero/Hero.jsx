@@ -9,7 +9,7 @@ function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy"
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-navy md:items-center"
     >
       <img
         src={image.src}
@@ -19,7 +19,7 @@ function Hero() {
         fetchPriority="high"
         className="absolute inset-0 -z-30 h-full w-full object-cover object-[70%_center]"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-navy/75 md:hidden" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-linear-to-b from-navy/20 via-navy/55 to-navy/90 md:hidden" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-20 hidden bg-linear-to-r from-navy/95 via-navy/70 to-navy/20 md:block"
@@ -33,7 +33,7 @@ function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy to-transparent"
       />
 
-      <Container className="py-32 md:py-40">
+      <Container className="pb-16 pt-32 md:py-40">
         <Reveal>
           <div className="max-w-3xl">
             {eyebrow && (
@@ -43,7 +43,7 @@ function Hero() {
               </span>
             )}
 
-            <h1 className="mt-6 text-balance font-display text-5xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
               {title}
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/80 md:text-xl">
