@@ -30,21 +30,20 @@ export const siteConfig = {
   ],
   cta: { label: "Agendar", href: "#contacto" },
   hero: {
-    eyebrow: "Clínica veterinaria en Santiago",
-    title: "Cuidamos a tu mascota como parte de la familia",
+    title: "Atención veterinaria cercana para perros y gatos",
     subtitle:
-      "Consultas, vacunas y urgencias con un equipo cercano que prioriza el bienestar y la tranquilidad de tu compañero.",
+      "Consultas, vacunas y urgencias en Santiago. Te explicamos cada paso y cuidamos a tu mascota como si fuera nuestra.",
     primaryCta: { label: "Agendar hora", href: "#contacto" },
     secondaryCta: { label: "Ver servicios", href: "#servicios" },
     image: {
       src: heroImage,
       alt: "Veterinaria revisando con cariño a un perro en la clínica",
     },
-    stats: [
-      { value: "+12", label: "años cuidando mascotas" },
-      { value: "+3.000", label: "pacientes atendidos" },
-      { value: "24/7", label: "atención de urgencias" },
-    ],
+  },
+  urgency: {
+    title: "¿Urgencia con tu mascota?",
+    text: "Llámanos y te indicamos cómo proceder.",
+    cta: "Llamar ahora",
   },
   services: {
     title: "Nuestros servicios",
@@ -83,7 +82,6 @@ export const siteConfig = {
     ],
   },
   about: {
-    eyebrow: "Sobre nosotros",
     title: "Un equipo que ama lo que hace",
     description:
       "Somos una clínica veterinaria familiar. Escuchamos tus dudas, explicamos cada diagnóstico con claridad y tratamos a cada paciente con el cariño que se merece.",

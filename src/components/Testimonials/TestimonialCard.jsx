@@ -8,7 +8,7 @@ function TestimonialCard({ quote, name, role, rating, avatar }) {
     .join("");
 
   return (
-    <figure className="flex h-full flex-col rounded-xl border border-navy/10 border-t-4 border-t-primary bg-paper p-8">
+    <figure className="flex h-full flex-col rounded-2xl border border-navy/10 border-t-4 border-t-primary bg-paper p-8">
       <div className="flex gap-1">
         <span className="sr-only">{`${rating} de 5 estrellas`}</span>
         {Array.from({ length: rating }).map((_, i) => (

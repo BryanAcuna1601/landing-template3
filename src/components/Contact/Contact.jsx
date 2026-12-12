@@ -7,7 +7,7 @@ import SectionHeading from "../SectionHeading/SectionHeading";
 const emptyForm = { name: "", email: "", message: "", botcheck: false };
 
 const inputStyles =
-  "w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function Contact() {
   const {
@@ -108,11 +108,11 @@ function Contact() {
               {info.map(({ icon: Icon, label, value, href }) => {
                 const content = (
                   <>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy">
                       <Icon aria-hidden="true" className="h-6 w-6 text-teal-light" />
                     </span>
                     <div>
-                      <p className="text-xs uppercase tracking-[0.16em] text-ink/60">{label}</p>
+                      <p className="text-xs text-ink/60">{label}</p>
                       <p className="font-medium text-ink">{value}</p>
                     </div>
                   </>
@@ -140,7 +140,7 @@ function Contact() {
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-lg border border-ink/10 bg-paper p-6 md:p-8"
+              className="space-y-5 rounded-2xl border border-ink/10 bg-paper p-6 md:p-8"
             >
               <div>
                 <label
@@ -215,7 +215,7 @@ function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-lg bg-accent px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-full bg-accent px-6 py-4 text-sm font-semibold text-ink transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "sending" ? sendingLabel : submitLabel}
               </button>

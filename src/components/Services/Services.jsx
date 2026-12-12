@@ -12,7 +12,7 @@ function Services() {
       <Container>
         <SectionHeading title={title} subtitle={subtitle} tone="dark" />
 
-        <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 100} className="h-full">
               <ServiceCard {...item} />

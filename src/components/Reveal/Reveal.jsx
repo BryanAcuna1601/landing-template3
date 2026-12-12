@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-function Reveal({ children, delay = 0, className = "" }) {
+function Reveal({ children, delay = 0, className = "", animate = false }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!animate || !element) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -20,7 +20,11 @@ function Reveal({ children, delay = 0, className = "" }) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [animate]);
+
+  if (!animate) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <div

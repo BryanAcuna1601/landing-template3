@@ -5,7 +5,6 @@ function SectionHeading({ title, subtitle, tone = "light" }) {
 
   return (
     <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-      <span aria-hidden="true" className="mx-auto mb-6 block h-px w-12 bg-primary" />
       <h2
         className={`font-display text-4xl font-medium tracking-tight md:text-5xl ${
           dark ? "text-white" : "text-ink"

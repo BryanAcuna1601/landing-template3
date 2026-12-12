@@ -94,7 +94,7 @@ function Header() {
                 href={item.href}
                 onClick={closeMenu}
                 aria-current={isActive ? "location" : undefined}
-                className={`py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors md:border-b md:pb-1 ${
+                className={`py-1 text-sm font-medium transition-colors md:border-b md:pb-1 ${
                   isActive
                     ? "text-teal-light md:border-teal-light"
                     : "text-white/80 hover:text-white md:border-transparent"
@@ -107,7 +107,7 @@ function Header() {
           <a
             href={cta.href}
             onClick={closeMenu}
-            className="rounded-lg bg-accent px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-accent-dark"
+            className="rounded-full bg-accent px-5 py-2.5 text-center text-sm font-semibold text-ink transition-colors hover:bg-accent-dark"
           >
             {cta.label}
           </a>
