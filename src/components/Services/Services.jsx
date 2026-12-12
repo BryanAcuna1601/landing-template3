@@ -15,7 +15,7 @@ function Services() {
         <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 100} className="h-full">
-              <ServiceCard {...item} index={index} />
+              <ServiceCard {...item} />
             </Reveal>
           ))}
         </div>
