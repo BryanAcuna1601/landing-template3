@@ -40,13 +40,13 @@ function Hero() {
         <Reveal>
           <div className="max-w-3xl">
             {eyebrow && (
-              <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-light">
+              <span className="hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-light sm:inline-flex">
                 <span aria-hidden="true" className="h-px w-10 bg-teal-light" />
                 {eyebrow}
               </span>
             )}
 
-            <h1 className="mt-5 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl md:mt-6 lg:text-7xl">
+            <h1 className="mt-0 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-white sm:mt-5 sm:text-6xl md:mt-6 lg:text-7xl">
               {title}
             </h1>
             <p className="mt-5 max-w-xl text-base text-white/90 md:mt-6 md:text-xl">
