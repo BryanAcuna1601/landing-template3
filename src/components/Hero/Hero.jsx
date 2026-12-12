@@ -20,7 +20,7 @@ function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-linear-to-b from-navy/0 from-30% via-navy/85 via-55% to-navy md:hidden"
+        className="absolute inset-0 -z-20 bg-linear-to-b from-navy/0 from-28% via-navy/80 via-42% to-navy md:hidden"
       />
       <div
         aria-hidden="true"
@@ -35,14 +35,13 @@ function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy to-transparent"
       />
 
-      <Container className="pb-24 pt-32 md:py-40">
+      <Container className="pb-24 pt-32 md:py-40 [@media(max-height:520px)]:py-24!">
         <Reveal animate>
-          <div className="max-w-3xl">
-
-            <h1 className="text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <div className="max-w-xl lg:max-w-2xl [@media(max-height:520px)]:max-w-md!">
+            <h1 className="text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-6xl [@media(max-height:520px)]:text-4xl!">
               {title}
             </h1>
-            <p className="mt-5 max-w-xl text-base text-white/90 md:mt-6 md:text-xl">
+            <p className="mt-5 max-w-xl text-base text-white/90 md:mt-6 md:text-xl [@media(max-height:520px)]:hidden">
               {subtitle}
             </p>
 
@@ -60,7 +59,6 @@ function Hero() {
                 {secondaryCta.label}
               </a>
             </div>
-
           </div>
         </Reveal>
       </Container>
