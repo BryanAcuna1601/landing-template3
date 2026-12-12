@@ -1,42 +1,84 @@
 import { siteConfig } from "../../data/siteConfig";
 import Container from "../Container/Container";
+import Reveal from "../Reveal/Reveal";
 
 function Hero() {
-  const { title, subtitle, primaryCta, secondaryCta, image } = siteConfig.hero;
+  const { eyebrow, title, subtitle, primaryCta, secondaryCta, image, stats } =
+    siteConfig.hero;
 
   return (
-    <section id="inicio" className="scroll-mt-[70px] bg-gray-50">
-      <Container className="grid items-center gap-12 py-16 lg:min-h-[calc(100vh-70px)] lg:grid-cols-2">
-        <div className="text-center lg:text-left">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 md:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          <p className="mt-6 text-lg text-gray-600 md:text-xl">{subtitle}</p>
+    <section
+      id="inicio"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy"
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        width="1920"
+        height="1080"
+        fetchPriority="high"
+        className="absolute inset-0 -z-30 h-full w-full object-cover object-[70%_center]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-navy/75 md:hidden" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 hidden bg-linear-to-r from-navy/95 via-navy/70 to-navy/20 md:block"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-navy/60 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy to-transparent"
+      />
 
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
-            <a
-              href={primaryCta.href}
-              className="rounded-md bg-primary px-6 py-3 text-center font-medium text-white hover:bg-primary-dark"
-            >
-              {primaryCta.label}
-            </a>
-            <a
-              href={secondaryCta.href}
-              className="rounded-md border border-gray-300 bg-white px-6 py-3 text-center font-medium text-gray-900 hover:border-primary hover:text-primary"
-            >
-              {secondaryCta.label}
-            </a>
+      <Container className="py-32 md:py-40">
+        <Reveal>
+          <div className="max-w-3xl">
+            {eyebrow && (
+              <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-light">
+                <span aria-hidden="true" className="h-px w-10 bg-teal-light" />
+                {eyebrow}
+              </span>
+            )}
+
+            <h1 className="mt-6 text-balance font-display text-5xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+              {title}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-white/80 md:text-xl">
+              {subtitle}
+            </p>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href={primaryCta.href}
+                className="rounded-lg bg-accent px-8 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-accent-dark"
+              >
+                {primaryCta.label}
+              </a>
+              <a
+                href={secondaryCta.href}
+                className="rounded-lg border border-white/40 px-8 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                {secondaryCta.label}
+              </a>
+            </div>
+
+            {stats?.length > 0 && (
+              <dl className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6">
+                {stats.map(({ value, label }) => (
+                  <div key={label}>
+                    <dt className="font-display text-3xl text-teal-light sm:text-4xl">
+                      {value}
+                    </dt>
+                    <dd className="mt-1 text-xs text-white/70 sm:text-sm">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
-        </div>
-
-        <img
-          src={image.src}
-          alt={image.alt}
-          width="1200"
-          height="675"
-          fetchPriority="high"
-          className="mx-auto w-full max-w-xl rounded-2xl object-cover shadow-xl"
-        />
+        </Reveal>
       </Container>
     </section>
   );

@@ -8,48 +8,57 @@ function About() {
     siteConfig.about;
 
   return (
-    <section id="nosotros" className="scroll-mt-[70px] bg-gray-50 py-20">
+    <section id="nosotros" className="scroll-mt-[70px] bg-paper py-24">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+            <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-deep">
+              <span aria-hidden="true" className="h-px w-10 bg-teal-deep" />
               {eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+            <h2 className="mt-5 font-display text-4xl font-medium tracking-tight text-ink md:text-5xl">
               {title}
             </h2>
-            <p className="mt-4 text-lg text-gray-600">{description}</p>
+            <p className="mt-5 text-lg text-ink/70">{description}</p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-8 space-y-4">
               {highlights.map((text) => (
                 <li key={text} className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <Check aria-hidden="true" className="h-4 w-4 text-primary" />
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-navy">
+                    <Check aria-hidden="true" className="h-4 w-4 text-teal-light" />
                   </span>
-                  <span className="text-gray-700">{text}</span>
+                  <span className="text-ink/85">{text}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
 
           <Reveal delay={150}>
-            <img
-              src={image.src}
-              alt={image.alt}
-              width="1200"
-              height="675"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover shadow-xl"
-            />
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border border-primary"
+              />
+              <img
+                src={image.src}
+                alt={image.alt}
+                width="1200"
+                height="675"
+                loading="lazy"
+                className="relative w-full rounded-2xl object-cover shadow-xl"
+              />
+            </div>
           </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mt-24 grid grid-cols-2 gap-px border-y border-ink/15 bg-navy/15 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 100} className="h-full">
-              <div className="h-full rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-                <p className="text-4xl font-bold text-primary">{stat.value}</p>
-                <p className="mt-2 text-sm text-gray-600">{stat.label}</p>
+              <div className="h-full bg-paper px-4 py-10 text-center">
+                <p className="font-display text-5xl text-teal-deep">{stat.value}</p>
+                <p className="mt-2 text-sm uppercase tracking-[0.14em] text-ink/70">
+                  {stat.label}
+                </p>
               </div>
             </Reveal>
           ))}

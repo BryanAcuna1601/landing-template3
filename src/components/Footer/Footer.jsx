@@ -12,18 +12,18 @@ function Footer() {
   const gridCols = hasMap ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="bg-navy text-gray-300">
       <Container className="py-14">
         <div className={`grid gap-10 ${gridCols}`}>
           <div>
-            <p className="text-2xl font-bold text-white">{brand}</p>
+            <p className="font-display text-2xl font-semibold text-white">{brand}</p>
             <p className="mt-4 max-w-xs text-sm text-gray-400">
               {footer.description}
             </p>
           </div>
 
           <div>
-            <p className="font-semibold text-white">Navegación</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-light">Navegación</p>
             <ul className="mt-4 space-y-2 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -36,13 +36,13 @@ function Footer() {
           </div>
 
           <div>
-            <p className="font-semibold text-white">Contacto</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-light">Contacto</p>
             <ul className="mt-4 space-y-3 text-sm">
               {contact.info.map(({ icon: Icon, label, value }) => (
                 <li key={`${label}-${value}`} className="flex items-start gap-3">
                   <Icon
                     aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-light"
                   />
                   <span>{value}</span>
                 </li>
@@ -52,7 +52,7 @@ function Footer() {
 
           {hasMap && (
             <div>
-              <p className="font-semibold text-white">Ubicación</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-light">Ubicación</p>
               <iframe
                 src={map.embedUrl}
                 title={map.title}
@@ -75,7 +75,7 @@ function Footer() {
           )}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-gray-800 pt-6 text-sm text-gray-400 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-sm text-gray-400 md:flex-row">
           <p>
             © {year} {brand}. {footer.legal}
           </p>

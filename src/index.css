@@ -1,13 +1,32 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/fraunces";
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-ink: #1e293b;
+  --color-navy: #2e4a62;
+  --color-navy-soft: #38566f;
+  --color-paper: #f7fbfa;
+  --color-primary: #1fa39a;
+  --color-primary-dark: #178a82;
+  --color-accent: #f2b84b;
+  --color-accent-dark: #e0a537;
+  --color-teal-deep: #12766f;
+  --color-teal-light: #5fd3ca;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
   }
 
   @media (prefers-reduced-motion: reduce) {

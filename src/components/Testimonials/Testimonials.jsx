@@ -8,7 +8,7 @@ function Testimonials() {
   const { title, subtitle, items } = siteConfig.testimonials;
 
   return (
-    <section id="testimonios" className="scroll-mt-[70px] py-20">
+    <section id="testimonios" className="scroll-mt-[70px] bg-white py-24">
       <Container>
         <SectionHeading title={title} subtitle={subtitle} />
 

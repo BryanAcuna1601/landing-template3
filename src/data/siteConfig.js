@@ -5,12 +5,12 @@ import avatar2 from "../assets/images/avatar-2.webp";
 import avatar3 from "../assets/images/avatar-3.webp";
 
 import {
-  TrendingUp,
-  Wrench,
-  Lightbulb,
-  Rocket,
-  Handshake,
-  ShieldCheck,
+  Stethoscope,
+  Syringe,
+  HeartPulse,
+  Microscope,
+  Scissors,
+  House,
   Mail,
   Phone,
   MapPin,
@@ -20,7 +20,7 @@ const phone = "56912345678"; // internacional, sin "+" ni espacios
 const address = "Av. Ejemplo 1234, Santiago, Región Metropolitana, Chile";
 
 export const siteConfig = {
-  brand: "MiMarca",
+  brand: "Huellitas",
   nav: [
     { label: "Inicio", href: "#inicio" },
     { label: "Servicios", href: "#servicios" },
@@ -28,100 +28,106 @@ export const siteConfig = {
     { label: "Preguntas", href: "#faq" },
     { label: "Contacto", href: "#contacto" },
   ],
-  cta: { label: "Cotizar", href: "#contacto" },
+  cta: { label: "Agendar", href: "#contacto" },
   hero: {
-    title: "Soluciones profesionales para tu negocio",
+    eyebrow: "Clínica veterinaria en Santiago",
+    title: "Cuidamos a tu mascota como parte de la familia",
     subtitle:
-      "Un texto breve que explica qué ofreces y por qué el visitante debería confiar en ti.",
-    primaryCta: { label: "Cotizar ahora", href: "#contacto" },
+      "Consultas, vacunas y urgencias con un equipo cercano que prioriza el bienestar y la tranquilidad de tu compañero.",
+    primaryCta: { label: "Agendar hora", href: "#contacto" },
     secondaryCta: { label: "Ver servicios", href: "#servicios" },
     image: {
       src: heroImage,
-      alt: "Equipo de profesionales trabajando junto a un computador",
+      alt: "Veterinaria revisando con cariño a un perro en la clínica",
     },
+    stats: [
+      { value: "+12", label: "años cuidando mascotas" },
+      { value: "+3.000", label: "pacientes atendidos" },
+      { value: "24/7", label: "atención de urgencias" },
+    ],
   },
   services: {
     title: "Nuestros servicios",
-    subtitle: "Una breve descripción de lo que puedes hacer por tus clientes.",
+    subtitle: "Atención integral para perros, gatos y otras mascotas, en cada etapa de su vida.",
     items: [
       {
-        icon: TrendingUp,
-        title: "Servicio uno",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: Stethoscope,
+        title: "Consulta general",
+        description: "Control de salud, diagnóstico y seguimiento personalizado para tu mascota.",
       },
       {
-        icon: Wrench,
-        title: "Servicio dos",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: Syringe,
+        title: "Vacunación y desparasitación",
+        description: "Planes preventivos según la edad, la especie y el estilo de vida de tu mascota.",
       },
       {
-        icon: Lightbulb,
-        title: "Servicio tres",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: HeartPulse,
+        title: "Urgencias",
+        description: "Atención rápida ante accidentes, intoxicaciones o cualquier emergencia.",
       },
       {
-        icon: Rocket,
-        title: "Servicio cuatro",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: Microscope,
+        title: "Exámenes y laboratorio",
+        description: "Exámenes de sangre, imagenología y otros estudios para un diagnóstico preciso.",
       },
       {
-        icon: Handshake,
-        title: "Servicio cinco",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: Scissors,
+        title: "Peluquería y baño",
+        description: "Cuidado del pelaje, uñas e higiene en un ambiente tranquilo y seguro.",
       },
       {
-        icon: ShieldCheck,
-        title: "Servicio seis",
-        description: "Descripción corta de lo que incluye este servicio.",
+        icon: House,
+        title: "Atención a domicilio",
+        description: "Vamos a tu casa para que tu mascota esté cómoda y sin estrés.",
       },
     ],
   },
   about: {
     eyebrow: "Sobre nosotros",
-    title: "Un equipo comprometido con tus resultados",
+    title: "Un equipo que ama lo que hace",
     description:
-      "Aquí cuentas brevemente quién eres, cómo trabajas y qué te diferencia de los demás. Mantén el texto claro y directo, de dos o tres líneas.",
+      "Somos una clínica veterinaria familiar. Escuchamos tus dudas, explicamos cada diagnóstico con claridad y tratamos a cada paciente con el cariño que se merece.",
     image: {
       src: aboutImage,
-      alt: "Consultor estrechando la mano de un cliente en una sala de reuniones",
+      alt: "Equipo veterinario sonriendo junto a un perro en la sala de consulta",
     },
     highlights: [
-      "Atención cercana y personalizada",
-      "Procesos claros y transparentes",
-      "Resultados medibles y a tiempo",
+      "Atención cercana y sin apuros",
+      "Diagnósticos claros y bien explicados",
+      "Medicina preventiva para toda la vida",
     ],
     stats: [
-      { value: "+10", label: "Años de experiencia" },
-      { value: "+200", label: "Clientes atendidos" },
-      { value: "98%", label: "Clientes satisfechos" },
-      { value: "24/7", label: "Soporte disponible" },
+      { value: "+12", label: "Años de experiencia" },
+      { value: "+3.000", label: "Pacientes atendidos" },
+      { value: "98%", label: "Familias satisfechas" },
+      { value: "24/7", label: "Urgencias" },
     ],
   },
   testimonials: {
-    title: "Lo que dicen nuestros clientes",
-    subtitle: "La confianza de quienes ya trabajaron con nosotros.",
+    title: "Lo que dicen las familias",
+    subtitle: "La confianza de quienes nos entregan a sus compañeros.",
     items: [
       {
         quote:
-          "Un servicio muy profesional. Cumplieron los plazos y el resultado superó lo que esperábamos.",
+          "Trataron a mi perro con muchísimo cariño y me explicaron todo con calma. Se nota que aman su trabajo.",
         name: "Nombre Apellido",
-        role: "Cargo, Empresa",
+        role: "Tutora de Luna",
         rating: 5,
         avatar: avatar1,
       },
       {
         quote:
-          "La comunicación fue clara en todo momento y siempre estuvieron atentos a nuestras dudas.",
+          "Llegamos de urgencia un domingo y nos atendieron de inmediato. Hoy mi gato está perfecto.",
         name: "Nombre Apellido",
-        role: "Cargo, Empresa",
+        role: "Tutor de Simón",
         rating: 5,
         avatar: avatar2,
       },
       {
         quote:
-          "Recomendado al 100%. Entendieron lo que necesitábamos desde la primera reunión.",
+          "Desde cachorro lo vacunamos y controlamos aquí. Siempre nos hacen sentir en confianza.",
         name: "Nombre Apellido",
-        role: "Cargo, Empresa",
+        role: "Tutora de Max",
         rating: 5,
         avatar: avatar3,
       },
@@ -132,37 +138,42 @@ export const siteConfig = {
     subtitle: "Resolvemos las dudas más comunes antes de que nos escribas.",
     items: [
       {
-        question: "¿Cómo puedo solicitar una cotización?",
+        question: "¿Necesito pedir hora para ir a consulta?",
         answer:
-          "Completa el formulario de contacto con los datos de tu proyecto y te responderemos con una propuesta a la brevedad.",
+          "Te recomendamos agendar para evitar esperas, pero en caso de urgencia puedes llegar directamente y te atendemos de inmediato.",
       },
       {
-        question: "¿Cuánto tiempo toma comenzar a trabajar?",
+        question: "¿Atienden urgencias fuera de horario?",
         answer:
-          "Una vez aprobada la propuesta, coordinamos una reunión inicial y comenzamos en pocos días.",
+          "Sí. Contamos con atención de urgencias; escríbenos por WhatsApp o llámanos y te indicamos cómo proceder.",
       },
       {
-        question: "¿Qué formas de pago aceptan?",
+        question: "¿Cada cuánto debo vacunar y desparasitar a mi mascota?",
         answer:
-          "Aceptamos transferencia bancaria y otros medios de pago. Te detallamos las opciones en la propuesta.",
+          "Depende de la edad, la especie y su estilo de vida. En la consulta armamos un calendario preventivo a la medida de tu mascota.",
       },
       {
-        question: "¿Ofrecen soporte después de finalizar el servicio?",
+        question: "¿Atienden a domicilio?",
         answer:
-          "Sí. Contamos con soporte posterior para resolver dudas y hacer ajustes durante un período acordado.",
+          "Sí, ofrecemos consultas y vacunación a domicilio en sectores determinados. Consúltanos por disponibilidad.",
+      },
+      {
+        question: "¿Qué medios de pago aceptan?",
+        answer:
+          "Aceptamos efectivo, tarjetas y transferencia. Te detallamos las opciones al agendar.",
       },
     ],
   },
   contact: {
-    title: "Hablemos de tu proyecto",
+    title: "Agenda la visita de tu mascota",
     subtitle:
-      "Déjanos tus datos y te responderemos a la brevedad con una propuesta.",
+      "Déjanos tus datos y te contactaremos a la brevedad para confirmar tu hora.",
     info: [
       {
         icon: Mail,
         label: "Correo",
-        value: "contacto@mimarca.com",
-        href: "mailto:contacto@mimarca.com",
+        value: "contacto@huellitas.cl",
+        href: "mailto:contacto@huellitas.cl",
       },
       {
         icon: Phone,
@@ -186,12 +197,12 @@ export const siteConfig = {
   },
   whatsapp: {
     phone,
-    message: "Hola, me gustaría cotizar un servicio.",
+    message: "Hola, me gustaría agendar una hora para mi mascota.",
     label: "Escríbenos por WhatsApp",
   },
   footer: {
     description:
-      "Una frase corta que resume lo que haces y a quién ayudas, en una o dos líneas.",
+      "Clínica veterinaria cercana y de confianza. Cuidamos a tu mascota como parte de la familia.",
     legal: "Todos los derechos reservados.",
     credit: {
       text: "Diseño y desarrollo por",
@@ -201,7 +212,7 @@ export const siteConfig = {
     map: {
       title: "Ubicación en Google Maps",
       address,
-      embedUrl: "", // Reemplazar con el iframe src del cliente o un embed genérico de Santiago
+      embedUrl: "", // Pegar el src del iframe de Google Maps (Compartir > Insertar un mapa)
     },
   },
 };

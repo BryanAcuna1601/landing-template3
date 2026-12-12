@@ -8,14 +8,14 @@ function Services() {
   const { title, subtitle, items } = siteConfig.services;
 
   return (
-    <section id="servicios" className="scroll-mt-[70px] py-20">
+    <section id="servicios" className="scroll-mt-[70px] bg-navy py-24">
       <Container>
-        <SectionHeading title={title} subtitle={subtitle} />
+        <SectionHeading title={title} subtitle={subtitle} tone="dark" />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 100} className="h-full">
-              <ServiceCard {...item} />
+              <ServiceCard {...item} index={index} />
             </Reveal>
           ))}
         </div>

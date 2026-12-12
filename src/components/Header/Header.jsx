@@ -5,15 +5,19 @@ import Container from "../Container/Container";
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const { brand, nav, cta } = siteConfig;
 
   const closeMenu = () => setMenuOpen(false);
+  const solid = scrolled || menuOpen;
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main section[id]"));
 
-    const updateActiveSection = () => {
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+
       const offset = window.innerHeight * 0.35;
       let current = sections[0]?.id ?? "";
 
@@ -26,13 +30,13 @@ function Header() {
       setActiveId(current);
     };
 
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
@@ -61,17 +65,25 @@ function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 h-[70px] border-b border-gray-200 bg-white"
+      className={`fixed inset-x-0 top-0 z-50 h-[70px] text-white transition-colors duration-300 ${
+        solid
+          ? "border-b border-white/10 bg-navy/90 backdrop-blur-md"
+          : "bg-transparent"
+      }`}
     >
       <Container className="flex h-full items-center justify-between">
-        <a href="#inicio" className="text-2xl font-bold text-primary">
+        <a
+          href="#inicio"
+          className="font-display text-2xl font-semibold tracking-tight"
+        >
           {brand}
+          <span className="text-accent">.</span>
         </a>
 
         <nav
           id="main-nav"
           aria-label="Navegación principal"
-          className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[70px] flex-col gap-4 border-b border-gray-200 bg-white p-5 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
+          className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[70px] flex-col gap-5 border-b border-white/10 bg-navy p-6 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0`}
         >
           {nav.map((item) => {
             const isActive = item.href === `#${activeId}`;
@@ -82,10 +94,10 @@ function Header() {
                 href={item.href}
                 onClick={closeMenu}
                 aria-current={isActive ? "location" : undefined}
-                className={`py-1 transition-colors hover:text-primary md:border-b-2 ${
+                className={`py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors md:border-b md:pb-1 ${
                   isActive
-                    ? "text-primary md:border-primary"
-                    : "md:border-transparent"
+                    ? "text-teal-light md:border-teal-light"
+                    : "text-white/80 hover:text-white md:border-transparent"
                 }`}
               >
                 {item.label}
@@ -95,7 +107,7 @@ function Header() {
           <a
             href={cta.href}
             onClick={closeMenu}
-            className="rounded-md bg-primary px-4 py-2 text-center text-white transition-colors hover:bg-primary-dark"
+            className="rounded-lg bg-accent px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-accent-dark"
           >
             {cta.label}
           </a>

@@ -7,7 +7,7 @@ import SectionHeading from "../SectionHeading/SectionHeading";
 const emptyForm = { name: "", email: "", message: "", botcheck: false };
 
 const inputStyles =
-  "w-full rounded-md border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function Contact() {
   const {
@@ -98,7 +98,7 @@ function Contact() {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-[70px] py-20">
+    <section id="contacto" className="scroll-mt-[70px] bg-white py-24">
       <Container>
         <SectionHeading title={title} subtitle={subtitle} />
 
@@ -108,12 +108,12 @@ function Contact() {
               {info.map(({ icon: Icon, label, value, href }) => {
                 const content = (
                   <>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                      <Icon className="h-6 w-6 text-primary" />
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy">
+                      <Icon aria-hidden="true" className="h-6 w-6 text-teal-light" />
                     </span>
                     <div>
-                      <p className="text-sm text-gray-500">{label}</p>
-                      <p className="font-medium text-gray-900">{value}</p>
+                      <p className="text-xs uppercase tracking-[0.16em] text-ink/60">{label}</p>
+                      <p className="font-medium text-ink">{value}</p>
                     </div>
                   </>
                 );
@@ -140,12 +140,12 @@ function Contact() {
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:p-8"
+              className="space-y-5 rounded-lg border border-ink/10 bg-paper p-6 md:p-8"
             >
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
+                  className="mb-1.5 block text-sm font-medium text-ink"
                 >
                   Nombre
                 </label>
@@ -165,7 +165,7 @@ function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
+                  className="mb-1.5 block text-sm font-medium text-ink"
                 >
                   Correo electrónico
                 </label>
@@ -185,7 +185,7 @@ function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
+                  className="mb-1.5 block text-sm font-medium text-ink"
                 >
                   Mensaje
                 </label>
@@ -196,7 +196,7 @@ function Contact() {
                   required
                   value={values.message}
                   onChange={handleChange}
-                  placeholder="Cuéntanos qué necesitas"
+                  placeholder="Cuéntanos sobre tu mascota y qué necesitas"
                   className={inputStyles}
                 />
               </div>
@@ -215,7 +215,7 @@ function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-md bg-primary px-6 py-3 font-medium text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-accent px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "sending" ? sendingLabel : submitLabel}
               </button>

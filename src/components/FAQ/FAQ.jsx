@@ -14,12 +14,12 @@ function FAQ() {
   };
 
   return (
-    <section id="faq" className="scroll-mt-[70px] bg-gray-50 py-20">
+    <section id="faq" className="scroll-mt-[70px] bg-paper py-24">
       <Container>
         <SectionHeading title={title} subtitle={subtitle} />
 
         <Reveal>
-          <div className="mx-auto max-w-3xl space-y-3">
+          <div className="mx-auto max-w-3xl border-t border-ink/15">
             {items.map((item, index) => {
               const isOpen = openIndex === index;
               const buttonId = `faq-btn-${index}`;
@@ -28,7 +28,7 @@ function FAQ() {
               return (
                 <div
                   key={item.question}
-                  className="rounded-xl border border-gray-200 bg-white"
+                  className="border-b border-ink/15"
                 >
                   <button
                     id={buttonId}
@@ -36,12 +36,12 @@ function FAQ() {
                     onClick={() => toggle(index)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-medium text-gray-900"
+                    className="flex w-full items-center justify-between gap-4 py-6 text-left font-display text-xl text-ink"
                   >
                     {item.question}
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-teal-deep transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -56,7 +56,7 @@ function FAQ() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-6 pb-4 text-gray-600">{item.answer}</p>
+                      <p className="pb-6 pr-10 text-ink/70">{item.answer}</p>
                     </div>
                   </section>
                 </div>
